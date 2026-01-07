@@ -1,82 +1,85 @@
-<div class="px-6 py-4">
-  <p-table
-    [value]="subscriptions"
-    class="rounded-2xl shadow-md overflow-hidden"
-    [tableStyle]="{ 'min-width': '60rem' }"
-  >
-    <!-- Header -->
-    <ng-template pTemplate="header">
-      <tr class="bg-gray-100 text-gray-700 text-sm">
-        <th class="py-3 px-4 text-left">Subscription</th>
-        <th class="py-3 px-4 text-right">Cost</th>
-        <th class="py-3 px-4 text-center">Billing Cycle</th>
-        <th class="py-3 px-4 text-right">Yearly Spent</th>
-        <th class="py-3 px-4 text-center">Actions</th>
-      </tr>
-    </ng-template>
-
-    <!-- Body -->
-    <ng-template pTemplate="body" let-sub>
-      <tr class="border-b last:border-none hover:bg-gray-50 transition">
-        <!-- Name -->
-        <td class="py-3 px-4 font-medium text-gray-800">
-          {{ sub.name }}
-        </td>
-
-        <!-- Cost -->
-        <td class="py-3 px-4 text-right text-gray-700">
-          ${{ sub.cost | number:'1.2-2' }}
-        </td>
-
-        <!-- Billing Cycle -->
-        <td class="py-3 px-4 text-center">
-          <span
-            class="px-3 py-1 rounded-full text-xs font-semibold"
-            [ngClass]="{
-              'bg-blue-100 text-blue-700': sub.billingCycle === 'Monthly',
-              'bg-green-100 text-green-700': sub.billingCycle === 'Yearly',
-              'bg-purple-100 text-purple-700': sub.billingCycle === 'Weekly'
-            }"
-          >
-            {{ sub.billingCycle }}
-          </span>
-        </td>
-
-        <!-- Yearly Spent -->
-        <td class="py-3 px-4 text-right font-semibold text-gray-900">
-          ${{ getYearlySpent(sub) | number:'1.2-2' }}
-        </td>
-
-        <!-- Actions -->
-        <td class="py-3 px-4">
-          <div class="flex justify-center gap-2">
-            <button
-              pButton
-              icon="pi pi-pencil"
-              class="p-button-sm p-button-text p-button-rounded"
-              pTooltip="Edit"
-              (click)="onEdit(sub)"
-            ></button>
-
-            <button
-              pButton
-              icon="pi pi-trash"
-              class="p-button-sm p-button-text p-button-rounded p-button-danger"
-              pTooltip="Delete"
-              (click)="onDelete(sub.id)"
-            ></button>
-          </div>
-        </td>
-      </tr>
-    </ng-template>
-
-    <!-- Empty State -->
-    <ng-template pTemplate="emptymessage">
-      <tr>
-        <td colspan="5" class="py-6 text-center text-gray-500">
-          No subscriptions added yet.
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
-</div>
+<p-panel header="Your Subscription" styleClass="summary-panel">
+  
+  <div class="px-6 py-4">
+    <p-table
+      [value]="subscriptions"
+      class="rounded-2xl shadow-md overflow-hidden"
+      [tableStyle]="{ 'min-width': '60rem' }"
+    >
+      <!-- Header -->
+      <ng-template pTemplate="header">
+        <tr class="bg-gray-100 text-gray-700 text-sm">
+          <th class="py-3 px-4 text-left">Subscription</th>
+          <th class="py-3 px-4 text-right">Cost</th>
+          <th class="py-3 px-4 text-center">Billing Cycle</th>
+          <th class="py-3 px-4 text-right">Yearly Spent</th>
+          <th class="py-3 px-4 text-center">Actions</th>
+        </tr>
+      </ng-template>
+  
+      <!-- Body -->
+      <ng-template pTemplate="body" let-sub>
+        <tr class="border-b last:border-none hover:bg-gray-50 transition">
+          <!-- Name -->
+          <td class="py-3 px-4 font-medium text-gray-800">
+            {{ sub.name }}
+          </td>
+  
+          <!-- Cost -->
+          <td class="py-3 px-4 text-right text-gray-700">
+            ${{ sub.cost | number:'1.2-2' }}
+          </td>
+  
+          <!-- Billing Cycle -->
+          <td class="py-3 px-4 text-center">
+            <span
+              class="px-3 py-1 rounded-full text-xs font-semibold"
+              [ngClass]="{
+                'bg-blue-100 text-blue-700': sub.billingCycle === 'Monthly',
+                'bg-green-100 text-green-700': sub.billingCycle === 'Yearly',
+                'bg-purple-100 text-purple-700': sub.billingCycle === 'Weekly'
+              }"
+            >
+              {{ sub.billingCycle }}
+            </span>
+          </td>
+  
+          <!-- Yearly Spent -->
+          <td class="py-3 px-4 text-right font-semibold text-gray-900">
+            ${{ getYearlySpent(sub) | number:'1.2-2' }}
+          </td>
+  
+          <!-- Actions -->
+          <td class="py-3 px-4">
+            <div class="flex justify-center gap-2">
+              <button
+                pButton
+                icon="pi pi-pencil"
+                class="p-button-sm p-button-text p-button-rounded"
+                pTooltip="Edit"
+                (click)="onEdit(sub)"
+              ></button>
+  
+              <button
+                pButton
+                icon="pi pi-trash"
+                class="p-button-sm p-button-text p-button-rounded p-button-danger"
+                pTooltip="Delete"
+                (click)="onDelete(sub.id)"
+              ></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+  
+      <!-- Empty State -->
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5" class="py-6 text-center text-gray-500">
+            No subscriptions added yet.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</p-panel>

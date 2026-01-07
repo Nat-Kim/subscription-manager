@@ -1,4 +1,21 @@
-<app-spending-summary></app-spending-summary>
-<app-subscription-list>
-</app-subscription-list>
+<div class="px-6 py-4 space-y-6">
+
+  <!-- Spending Summary -->
+  <app-spending-summary></app-spending-summary>
+
+  <!-- Main Content -->
+  <div class="grid grid-cols-12 gap-6">
+
+    <!-- Subscription List (Left) -->
+    <div class="col-span-8">
+      <app-subscription-list></app-subscription-list>
+    </div>
+
+    <!-- Add Subscription (Right Panel) -->
+    <div class="col-span-4">
+      <app-add-subscription></app-add-subscription>
+    </div>
+
+  </div>
+</div>
 <router-outlet />

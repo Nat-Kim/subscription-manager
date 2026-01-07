@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
+import { PanelModule } from 'primeng/panel';
 
 import { Subscription } from '../interface';
 import { SubscriptionService } from '../service';
@@ -14,7 +15,8 @@ import { SubscriptionService } from '../service';
     CommonModule,
     TableModule,
     ButtonModule,
-    TooltipModule
+    TooltipModule,
+    PanelModule
   ],
   templateUrl: './subscription-list.component.html'
 })
@@ -24,6 +26,12 @@ export class SubscriptionListComponent {
 
   // IMPORTANT: p-table expects an ARRAY, not a signal
   subscriptions: Subscription[] = [];
+
+  constructor() {
+    effect(() => {
+      this.subscriptions=this.subscriptionService.getSubscriptions()();
+    })
+  }
 
   ngOnInit(): void {
     // unwrap the signal into a normal array for p-table

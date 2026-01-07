@@ -1,0 +1,58 @@
+<div class="h-full flex justify-end">
+  <div class="w-full max-w-sm bg-white rounded-2xl shadow-md p-6">
+
+    <h2 class="text-lg font-semibold mb-6">
+      Add Subscription
+    </h2>
+
+    <!-- Name -->
+    <div class="mb-4">
+      <label class="block text-sm font-medium mb-1">
+        Subscription Name
+      </label>
+      <input
+        pInputText
+        [(ngModel)]="subscription.name"
+        placeholder="e.g. Netflix"
+        class="w-full"
+      />
+    </div>
+
+    <!-- Cost -->
+    <div class="mb-4">
+      <label class="block text-sm font-medium mb-1">
+        Cost
+      </label>
+      <input
+        type="number"
+        pInputText
+        [(ngModel)]="subscription.cost"
+        placeholder="0.00"
+        class="w-full"
+      />
+    </div>
+
+    <!-- Billing Cycle -->
+    <div class="mb-6">
+      <label class="block text-sm font-medium mb-1">
+        Billing Cycle
+      </label>
+      <p-dropdown
+        [options]="billingCycles"
+        [(ngModel)]="subscription.billingCycle"
+        placeholder="Select cycle"
+        class="w-full"
+      ></p-dropdown>
+    </div>
+
+    <!-- Submit -->
+    <button
+      pButton
+      label="Add Subscription"
+      icon="pi pi-plus"
+      class="w-full"
+      (click)="addSubscription()"
+    ></button>
+
+  </div>
+</div>
