@@ -1,0 +1,35 @@
+<p-panel header="Subscription Spending Summary" styleClass="summary-panel">
+
+
+        <div class="summary-grid">
+          
+          <p-card>
+            <ng-template pTemplate="header">
+              <span class="card-title">Weekly</span>
+            </ng-template>
+            <div class="amount weekly">
+              ${{ weeklyTotal | number: '1.2-2' }}
+            </div>
+          </p-card>
+      
+          <p-card>
+            <ng-template pTemplate="header">
+              <span class="card-title">Monthly</span>
+            </ng-template>
+            <div class="amount monthly">
+              ${{ monthlyTotal | number: '1.2-2' }}
+            </div>
+          </p-card>
+      
+          <p-card>
+            <ng-template pTemplate="header">
+              <span class="card-title">Yearly</span>
+            </ng-template>
+            <div class="amount yearly">
+              ${{ yearlyTotal | number: '1.2-2' }}
+            </div>
+          </p-card>
+      
+        </div>
+</p-panel>
+
