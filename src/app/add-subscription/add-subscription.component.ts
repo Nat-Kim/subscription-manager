@@ -7,7 +7,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { DropdownModule } from 'primeng/dropdown';
 
 import { Subscription } from '../interface';
-import { SubscriptionService } from '../service';
+//import { SubscriptionService } from '../service';
+import { SubscriptionFirestoreService } from '../subscription-firestore.service';
 
 @Component({
   selector: 'app-add-subscription',
@@ -23,11 +24,10 @@ import { SubscriptionService } from '../service';
 })
 export class AddSubscriptionComponent {
 
-  private subscriptionService = inject(SubscriptionService);
+  private subscriptionService = inject(SubscriptionFirestoreService);
 
-  // Form model
-  subscription: Subscription = {
-    id: '',
+  // 🔥 Firestore-friendly form model (NO id)
+  subscription: Omit<Subscription, 'id'> = {
     name: '',
     cost: 0,
     billingCycle: 'Monthly'
@@ -45,14 +45,11 @@ export class AddSubscriptionComponent {
       return;
     }
 
-    this.subscriptionService.addSubscription({
-      ...this.subscription,
-      id: crypto.randomUUID()
-    });
+    // ✅ Firestore generates the ID
+    this.subscriptionService.addSubscription(this.subscription);
 
     // Reset form
     this.subscription = {
-      id: '',
       name: '',
       cost: 0,
       billingCycle: 'Monthly'

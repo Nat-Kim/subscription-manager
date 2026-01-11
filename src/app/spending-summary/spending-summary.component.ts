@@ -1,48 +1,65 @@
-import { Component, inject, effect, computed } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { PanelModule } from 'primeng/panel';
 import { CardModule } from 'primeng/card';
-import { CommonModule } from '@angular/common';
-
 import { Subscription } from '../interface';
-import { SubscriptionService } from '../service';
+import { SubscriptionFirestoreService } from '../subscription-firestore.service';
 
 @Component({
   selector: 'app-spending-summary',
-  imports: [PanelModule, CardModule, CommonModule ],
+  standalone: true,
+  imports: [CommonModule, PanelModule, CardModule],
   templateUrl: './spending-summary.component.html',
-  styleUrl: './spending-summary.component.scss'
+  styleUrls: ['./spending-summary.component.scss']
 })
 export class SpendingSummaryComponent {
 
-   private subscriptionService = inject(SubscriptionService);
+  private subscriptionService = inject(SubscriptionFirestoreService);
 
-subscriptions = this.subscriptionService.getSubscriptions();
+  subscriptions: Subscription[] = [];
 
-  weekly = computed(() =>
-    this.subscriptions().reduce((sum, s) =>
-      sum + (
-        s.billingCycle === 'Weekly'  ? s.cost :
-        s.billingCycle === 'Monthly' ? s.cost / 4.33 :
-        s.cost / 52
-      ), 0)
-  );
+  ngOnInit() {
+    this.subscriptionService.getSubscriptions().subscribe(subs => {
+      this.subscriptions = subs;
+    });
+  }
 
-  monthly = computed(() =>
-    this.subscriptions().reduce((sum, s) =>
-      sum + (
-        s.billingCycle === 'Weekly'  ? s.cost * 4.33 :
-        s.billingCycle === 'Monthly' ? s.cost :
-        s.cost / 12
-      ), 0)
-  );
+  private toWeekly(sub: Subscription): number {
+    switch (sub.billingCycle) {
+      case 'Weekly': return sub.cost;
+      case 'Monthly': return sub.cost / 4.33;
+      case 'Yearly': return sub.cost / 52;
+      default: return 0;
+    }
+  }
 
-  yearly = computed(() =>
-    this.subscriptions().reduce((sum, s) =>
-      sum + (
-        s.billingCycle === 'Weekly'  ? s.cost * 52 :
-        s.billingCycle === 'Monthly' ? s.cost * 12 :
-        s.cost
-      ), 0)
-  );
+  private toMonthly(sub: Subscription): number {
+    switch (sub.billingCycle) {
+      case 'Weekly': return sub.cost * 4.33;
+      case 'Monthly': return sub.cost;
+      case 'Yearly': return sub.cost / 12;
+      default: return 0;
+    }
+  }
 
+  private toYearly(sub: Subscription): number {
+    switch (sub.billingCycle) {
+      case 'Weekly': return sub.cost * 52;
+      case 'Monthly': return sub.cost * 12;
+      case 'Yearly': return sub.cost;
+      default: return 0;
+    }
+  }
+
+  get weeklyTotal() {
+    return this.subscriptions.reduce((sum, s) => sum + this.toWeekly(s), 0);
+  }
+
+  get monthlyTotal() {
+    return this.subscriptions.reduce((sum, s) => sum + this.toMonthly(s), 0);
+  }
+
+  get yearlyTotal() {
+    return this.subscriptions.reduce((sum, s) => sum + this.toYearly(s), 0);
+  }
 }
