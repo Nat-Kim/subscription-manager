@@ -37,7 +37,9 @@ export class SubscriptionListComponent {
   // subscriptions: Subscription[] = [];
 
 
-  subscriptions$!: Observable<Subscription[]>;
+  //subscriptions$!: Observable<Subscription[]>;
+    // ✅ SIGNAL (not observable)
+  subscriptions = this.subscriptionService.subscriptions;
 
     /** Dialog state */
   showEditDialog = false;
@@ -55,9 +57,9 @@ export class SubscriptionListComponent {
 //   });
 // }
 
- ngOnInit() {
-  this.subscriptions$ = this.subscriptionService.getSubscriptions();
-}
+//  ngOnInit() {
+//   this.subscriptions$ = this.subscriptionService.getSubscriptions();
+// }
 
   getMonthlySpent(sub: Subscription): number {
     switch (sub.billingCycle) {

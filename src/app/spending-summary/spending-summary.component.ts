@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PanelModule } from 'primeng/panel';
 import { CardModule } from 'primeng/card';
@@ -16,13 +16,16 @@ export class SpendingSummaryComponent {
 
   private subscriptionService = inject(SubscriptionFirestoreService);
 
-  subscriptions: Subscription[] = [];
+  //subscriptions: Subscription[] = [];
 
-  ngOnInit() {
-    this.subscriptionService.getSubscriptions().subscribe(subs => {
-      this.subscriptions = subs;
-    });
-  }
+    // ✅ SIGNAL from service (NO manual subscribe)
+  subscriptions = this.subscriptionService.subscriptions;
+
+  // ngOnInit() {
+  //   this.subscriptionService.getSubscriptions().subscribe(subs => {
+  //     this.subscriptions = subs;
+  //   });
+  // }
 
   private toWeekly(sub: Subscription): number {
     switch (sub.billingCycle) {
@@ -50,16 +53,16 @@ export class SpendingSummaryComponent {
       default: return 0;
     }
   }
+  // ---------- Derived totals (computed signals) ----------
+  weeklyTotal = computed(() =>
+    this.subscriptions().reduce((sum, s) => sum + this.toWeekly(s), 0)
+  );
 
-  get weeklyTotal() {
-    return this.subscriptions.reduce((sum, s) => sum + this.toWeekly(s), 0);
-  }
+  monthlyTotal = computed(() =>
+    this.subscriptions().reduce((sum, s) => sum + this.toMonthly(s), 0)
+  );
 
-  get monthlyTotal() {
-    return this.subscriptions.reduce((sum, s) => sum + this.toMonthly(s), 0);
-  }
-
-  get yearlyTotal() {
-    return this.subscriptions.reduce((sum, s) => sum + this.toYearly(s), 0);
-  }
+  yearlyTotal = computed(() =>
+    this.subscriptions().reduce((sum, s) => sum + this.toYearly(s), 0)
+  );
 }

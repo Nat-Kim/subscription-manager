@@ -1,11 +1,8 @@
 <p-panel header="Your Subscription" styleClass="summary-panel shadow-md">
-  
+
   <div class="px-6 py-4">
-    <p-table
-     [value]="(subscriptions$ | async) || []"
-      class="rounded-2xl shadow-md overflow-hidden"
-      [tableStyle]="{ 'min-width': '60rem' }"
-    >
+    <p-table [value]="subscriptions() " class="rounded-2xl shadow-md overflow-hidden" responsiveLayout="stack"
+      breakpoint="960px" [paginator]="true" [rows]="5" [rowsPerPageOptions]="[5, 10, 20]">
       <!-- Header -->
       <ng-template pTemplate="header">
         <tr class="bg-gray-100 text-gray-700 text-sm">
@@ -16,7 +13,7 @@
           <th class="py-3 px-4 text-center">Actions</th>
         </tr>
       </ng-template>
-  
+
       <!-- Body -->
       <ng-template pTemplate="body" let-sub>
         <tr class="border-b last:border-none hover:bg-gray-50 transition">
@@ -24,54 +21,41 @@
           <td class="py-3 px-4 font-medium text-gray-800">
             {{ sub.name }}
           </td>
-  
+
           <!-- Cost -->
           <td class="py-3 px-4 text-right text-gray-700">
             ${{ sub.cost | number:'1.2-2' }}
           </td>
-  
+
           <!-- Billing Cycle -->
           <td class="py-3 px-4 text-center">
-            <span
-              class="px-3 py-1 rounded-full text-xs font-semibold"
-              [ngClass]="{
+            <span class="px-3 py-1 rounded-full text-xs font-semibold" [ngClass]="{
                 'bg-blue-100 text-blue-700': sub.billingCycle === 'Monthly',
                 'bg-green-100 text-green-700': sub.billingCycle === 'Yearly',
                 'bg-purple-100 text-purple-700': sub.billingCycle === 'Weekly'
-              }"
-            >
+              }">
               {{ sub.billingCycle }}
             </span>
           </td>
-  
+
           <!-- Monthly Spent -->
           <td class="py-3 px-4 text-right font-semibold text-gray-900">
             ${{ getMonthlySpent(sub) | number:'1.2-2' }}
           </td>
-  
+
           <!-- Actions -->
           <td class="py-3 px-4">
             <div class="flex justify-center gap-2">
-              <button
-                pButton
-                icon="pi pi-pencil"
-                class="p-button-sm p-button-text p-button-rounded"
-                pTooltip="Edit"
-                (click)="openEditDialog(sub)"
-              ></button>
-  
-              <button
-                pButton
-                icon="pi pi-trash"
-                class="p-button-sm p-button-text p-button-rounded p-button-danger"
-                pTooltip="Delete"
-                (click)="onDelete(sub.id)"
-              ></button>
+              <button pButton icon="pi pi-pencil" class="p-button-sm p-button-text p-button-rounded" pTooltip="Edit"
+                (click)="openEditDialog(sub)"></button>
+
+              <button pButton icon="pi pi-trash" class="p-button-sm p-button-text p-button-rounded p-button-danger"
+                pTooltip="Delete" (click)="onDelete(sub.id)"></button>
             </div>
           </td>
         </tr>
       </ng-template>
-  
+
       <!-- Empty State -->
       <ng-template pTemplate="emptymessage">
         <tr>
@@ -84,75 +68,47 @@
   </div>
 </p-panel>
 
-<p-dialog
-  header="Edit Subscription"
-  [(visible)]="showEditDialog"
-  [modal]="true"
-  [closable]="false"
-  [style]="{ width: '28rem' }"
-  class="rounded-xl"
->
+<p-dialog header="Edit Subscription" [(visible)]="showEditDialog" [modal]="true" [closable]="false"
+  [style]="{ width: '28rem' }" class="rounded-xl">
   <ng-container *ngIf="selectedSubscription">
 
 
     <div class="space-y-4">
-  
+
       <!-- Name -->
       <div>
         <label class="block text-sm font-medium mb-1">
           Subscription Name
         </label>
-        <input
-          pInputText
-          [(ngModel)]="selectedSubscription.name"
-          class="w-full"
-        />
+        <input pInputText [(ngModel)]="selectedSubscription.name" class="w-full" />
       </div>
-  
+
       <!-- Cost -->
       <div>
         <label class="block text-sm font-medium mb-1">
           Cost
         </label>
-        <input
-          type="number"
-          pInputText
-          [(ngModel)]="selectedSubscription.cost"
-          class="w-full"
-        />
+        <input type="number" pInputText [(ngModel)]="selectedSubscription.cost" class="w-full" />
       </div>
-  
+
       <!-- Billing Cycle -->
       <div>
         <label class="block text-sm font-medium mb-1">
           Billing Cycle
         </label>
-        <p-dropdown
-          [options]="billingCycles"
-          [(ngModel)]="selectedSubscription.billingCycle"
-          class="w-full"
-        ></p-dropdown>
+        <p-dropdown [options]="billingCycles" [(ngModel)]="selectedSubscription.billingCycle"
+          class="w-full"></p-dropdown>
       </div>
-  
+
     </div>
   </ng-container>
 
   <!-- Footer -->
   <ng-template pTemplate="footer">
     <div class="flex justify-end gap-2">
-      <button
-        pButton
-        label="Cancel"
-        class="p-button-text"
-        (click)="cancelEdit()"
-      ></button>
+      <button pButton label="Cancel" class="p-button-text" (click)="cancelEdit()"></button>
 
-      <button
-        pButton
-        label="Save"
-        icon="pi pi-check"
-        (click)="saveEdit()"
-      ></button>
+      <button pButton label="Save" icon="pi pi-check" (click)="saveEdit()"></button>
     </div>
   </ng-template>
 

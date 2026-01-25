@@ -7,10 +7,13 @@ import {
   addDoc,
   doc,
   updateDoc,
-  deleteDoc
+  deleteDoc,
+  query,
+  orderBy
 } from '@angular/fire/firestore';
 import { Subscription } from './interface';
 import { Observable } from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Injectable({ providedIn: 'root' })
 export class SubscriptionFirestoreService {
@@ -18,9 +21,21 @@ export class SubscriptionFirestoreService {
   private firestore = inject(Firestore);
   private collectionRef = collection(this.firestore, 'subscriptions');
 
-  getSubscriptions(): Observable<Subscription[]> {
-    return collectionData(this.collectionRef, { idField: 'id' }) as Observable<Subscription[]>;
-  }
+  // 🔥 Create ONE observable
+  private q = query(this.collectionRef, orderBy('createdAt', 'desc'));
+  private subscriptions$ = collectionData(
+    this.q,
+    { idField: 'id' }
+  ) as Observable<Subscription[]>;
+
+  // 🔥 Convert observable → signal ONCE
+  subscriptions = toSignal(this.subscriptions$, {
+    initialValue: []
+  });
+
+  // getSubscriptions(): Observable<Subscription[]> {
+  //   return collectionData(this.collectionRef, { idField: 'id' }) as Observable<Subscription[]>;
+  // }
 
   addSubscription(sub: Subscription) {
     return addDoc(this.collectionRef, {
@@ -30,7 +45,7 @@ export class SubscriptionFirestoreService {
       createdAt: new Date()
     });
 
-    
+
   }
 
   updateSubscription(sub: Subscription) {

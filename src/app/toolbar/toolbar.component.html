@@ -1,0 +1,15 @@
+<div
+    class="flex justify-between items-center px-6 py-4 bg-white dark:bg-zinc-900 border-b border-surface-200 dark:border-surface-700">
+    <div class="flex items-center">
+        <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-primary-700">
+            Sub Simple
+        </h1>
+    </div>
+    <div class="flex items-center gap-4">
+        <div class="card flex justify-center">
+            <p-button (onClick)="menu.toggle($event)" icon="pi pi-user" [rounded]="true" [text]="true"
+                severity="secondary" aria-label="User Profile" />
+            <p-menu #menu [model]="items" [popup]="true" />
+        </div>
+    </div>
+</div>
