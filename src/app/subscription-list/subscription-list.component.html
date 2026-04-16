@@ -9,7 +9,7 @@
           <th class="py-3 px-4 text-left">Subscription</th>
           <th class="py-3 px-4 text-right">Cost</th>
           <th class="py-3 px-4 text-center">Billing Cycle</th>
-          <th class="py-3 px-4 text-right">Monthly Spent</th>
+          <th class="py-3 px-4 text-right">Next Payment</th>
           <th class="py-3 px-4 text-center">Actions</th>
         </tr>
       </ng-template>
@@ -38,9 +38,9 @@
             </span>
           </td>
 
-          <!-- Monthly Spent -->
+          <!-- Next Payment -->
           <td class="py-3 px-4 text-right font-semibold text-gray-900">
-            ${{ getMonthlySpent(sub) | number:'1.2-2' }}
+            {{ getNextPayment(sub) | date:'mediumDate' }}
           </td>
 
           <!-- Actions -->
@@ -98,6 +98,14 @@
         </label>
         <p-dropdown [options]="billingCycles" [(ngModel)]="selectedSubscription.billingCycle"
           class="w-full"></p-dropdown>
+      </div>
+
+      <!-- Start Date -->
+      <div>
+        <label class="block text-sm font-medium mb-1">
+          Start Date
+        </label>
+        <p-calendar [(ngModel)]="selectedSubscription.startDate" [showIcon]="true" appendTo="body" styleClass="w-full" class="w-full"></p-calendar>
       </div>
 
     </div>

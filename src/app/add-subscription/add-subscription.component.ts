@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { DropdownModule } from 'primeng/dropdown';
+import { CalendarModule } from 'primeng/calendar';
 
 import { Subscription } from '../interface';
 //import { SubscriptionService } from '../service';
@@ -18,7 +19,8 @@ import { SubscriptionFirestoreService } from '../subscription-firestore.service'
     FormsModule,
     ButtonModule,
     InputTextModule,
-    DropdownModule
+    DropdownModule,
+    CalendarModule
   ],
   templateUrl: './add-subscription.component.html'
 })
@@ -30,7 +32,8 @@ export class AddSubscriptionComponent {
   subscription: Omit<Subscription, 'id'> = {
     name: '',
     cost: 0,
-    billingCycle: 'Monthly'
+    billingCycle: 'Monthly',
+    startDate: new Date()
   };
 
   billingCycles: Subscription['billingCycle'][] = [
@@ -52,7 +55,8 @@ export class AddSubscriptionComponent {
     this.subscription = {
       name: '',
       cost: 0,
-      billingCycle: 'Monthly'
+      billingCycle: 'Monthly',
+      startDate: new Date()
     };
   }
 }

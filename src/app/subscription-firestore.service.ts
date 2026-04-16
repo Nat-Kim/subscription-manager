@@ -42,6 +42,7 @@ export class SubscriptionFirestoreService {
       name: sub.name,
       cost: sub.cost,
       billingCycle: sub.billingCycle,
+      startDate: sub.startDate,
       createdAt: new Date()
     });
 
@@ -53,7 +54,8 @@ export class SubscriptionFirestoreService {
     return updateDoc(ref, {
       name: sub.name,
       cost: sub.cost,
-      billingCycle: sub.billingCycle
+      billingCycle: sub.billingCycle,
+      startDate: sub.startDate
     });
   }
 

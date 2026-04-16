@@ -1,0 +1,40 @@
+.summary-panel {
+  width: 100%;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.amount {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.weekly {
+  color: var(--primary-color);
+}
+
+.monthly {
+  color: var(--orange-500);
+}
+
+.yearly {
+  color: var(--green-500);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

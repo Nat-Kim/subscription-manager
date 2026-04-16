@@ -1,0 +1,32 @@
+<p-panel header="Budget & Transactions Summary" styleClass="summary-panel shadow-md">
+  <div class="summary-grid">
+    
+    <p-card>
+      <ng-template pTemplate="header">
+        <span class="card-title">Total Budget</span>
+      </ng-template>
+      <div class="amount weekly">
+        ${{ totalBudget() | number: '1.2-2' }}
+      </div>
+    </p-card>
+
+    <p-card>
+      <ng-template pTemplate="header">
+        <span class="card-title">Total Spent</span>
+      </ng-template>
+      <div class="amount monthly">
+        ${{ totalSpent() | number: '1.2-2' }}
+      </div>
+    </p-card>
+
+    <p-card>
+      <ng-template pTemplate="header">
+        <span class="card-title">Remaining</span>
+      </ng-template>
+      <div class="amount yearly">
+        ${{ remaining() | number: '1.2-2' }}
+      </div>
+    </p-card>
+
+  </div>
+</p-panel>

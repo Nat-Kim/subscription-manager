@@ -33,7 +33,7 @@
     </div>
 
     <!-- Billing Cycle -->
-    <div class="mb-6">
+    <div class="mb-4">
       <label class="block text-sm font-medium mb-1">
         Billing Cycle
       </label>
@@ -43,6 +43,19 @@
         placeholder="Select cycle"
         class="w-full"
       ></p-dropdown>
+    </div>
+
+    <!-- Start Date -->
+    <div class="mb-6">
+      <label class="block text-sm font-medium mb-1">
+        Start Date
+      </label>
+      <p-calendar
+        [(ngModel)]="subscription.startDate"
+        [showIcon]="true"
+        appendTo="body"
+        styleClass="w-full"
+      ></p-calendar>
     </div>
 
     <!-- Submit -->

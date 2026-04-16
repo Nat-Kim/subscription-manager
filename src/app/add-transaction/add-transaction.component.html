@@ -1,0 +1,22 @@
+<div class="h-full flex justify-end">
+  <div class="w-full max-w-sm bg-white rounded-2xl shadow-md p-6">
+    <h2 class="text-lg font-semibold mb-6">Add Transaction</h2>
+
+    <div class="mb-4">
+      <label class="block text-sm font-medium mb-1">Transaction Name</label>
+      <input pInputText [(ngModel)]="transaction.name" placeholder="e.g. Groceries" class="w-full" />
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm font-medium mb-1">Amount</label>
+      <input type="number" pInputText [(ngModel)]="transaction.amount" placeholder="0.00" class="w-full" />
+    </div>
+
+    <div class="mb-6">
+      <label class="block text-sm font-medium mb-1">Date</label>
+      <p-calendar [(ngModel)]="transaction.date" [showIcon]="true" appendTo="body" styleClass="w-full" class="w-full"></p-calendar>
+    </div>
+
+    <button pButton label="Add Transaction" icon="pi pi-plus" class="w-full" (click)="addTransaction()"></button>
+  </div>
+</div>

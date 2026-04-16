@@ -2,24 +2,18 @@
 <div class="flex justify-center">
   <div class="w-full max-w-7xl px-6 py-6 space-y-6">
 
-    <!-- Spending Summary -->
-    <app-spending-summary></app-spending-summary>
+    <p-carousel [value]="dashboards" [numVisible]="1" [numScroll]="1" [circular]="false" [showIndicators]="true">
+      <ng-template let-dashboard pTemplate="item">
+        <div class="w-full">
+          @if (dashboard === 'subscriptions') {
+          <app-subscription-dashboard></app-subscription-dashboard>
+          } @else {
+          <app-budget-dashboard></app-budget-dashboard>
+          }
+        </div>
+      </ng-template>
+    </p-carousel>
 
-    <!-- Main Content -->
-    <div class="grid grid-cols-12 gap-6">
-
-      <!-- Subscription List (Left) -->
-      <div class="col-span-12 lg:col-span-8 pt-6">
-        <app-subscription-list></app-subscription-list>
-      </div>
-
-      <!-- Add Subscription (Right Panel) -->
-      <div class="col-span-12 lg:col-span-4 pt-6">
-        <app-add-subscription></app-add-subscription>
-      </div>
-
-
-    </div>
   </div>
 </div>
 

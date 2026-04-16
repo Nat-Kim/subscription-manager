@@ -8,6 +8,7 @@ import { PanelModule } from 'primeng/panel';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { DropdownModule } from 'primeng/dropdown';
+import { CalendarModule } from 'primeng/calendar';
 import { Subscription } from '../interface';
 import { Observable } from 'rxjs';
 //import { SubscriptionService } from '../service';
@@ -25,6 +26,7 @@ import { SubscriptionFirestoreService } from '../subscription-firestore.service'
     DialogModule,
     InputTextModule,
     DropdownModule,
+    CalendarModule,
     FormsModule
   ],
   templateUrl: './subscription-list.component.html'
@@ -61,22 +63,37 @@ export class SubscriptionListComponent {
 //   this.subscriptions$ = this.subscriptionService.getSubscriptions();
 // }
 
-  getMonthlySpent(sub: Subscription): number {
-    switch (sub.billingCycle) {
-      case 'Weekly':
-        return (sub.cost * 52) / 12;
-      case 'Monthly':
-        return sub.cost;
-      case 'Yearly':
-        return sub.cost / 12;
-      default:
-        return 0;
+  getNextPayment(sub: Subscription): Date | null {
+    if (!sub.startDate) return null;
+
+    // Handle Firestore Timestamp or ISO string
+    const start = (sub.startDate as any)?.toDate?.() || new Date(sub.startDate);
+    const now = new Date();
+
+    if (start > now) return start;
+
+    let nextPayment = new Date(start);
+    while (nextPayment <= now) {
+      if (sub.billingCycle === 'Weekly') {
+        nextPayment.setDate(nextPayment.getDate() + 7);
+      } else if (sub.billingCycle === 'Monthly') {
+        nextPayment.setMonth(nextPayment.getMonth() + 1);
+      } else if (sub.billingCycle === 'Yearly') {
+        nextPayment.setFullYear(nextPayment.getFullYear() + 1);
+      } else {
+        break; // safety
+      }
     }
+    return nextPayment;
   }
 
     openEditDialog(sub: Subscription): void {
     // clone to avoid mutating table row before save
     this.selectedSubscription = { ...sub };
+    const dateValue = this.selectedSubscription.startDate;
+    if (dateValue) {
+      this.selectedSubscription.startDate = (dateValue as any)?.toDate?.() || new Date(dateValue);
+    }
     this.showEditDialog = true;
   }
 
