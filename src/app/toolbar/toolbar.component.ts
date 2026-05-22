@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
 import { ButtonModule } from 'primeng/button';
+import { AuthService } from '../auth.service';
 
 @Component({
     selector: 'app-toolbar',
@@ -12,6 +14,9 @@ import { ButtonModule } from 'primeng/button';
     styleUrl: './toolbar.component.scss'
 })
 export class ToolbarComponent {
+    private authService = inject(AuthService);
+    private router = inject(Router);
+
     items: MenuItem[] | undefined;
 
     ngOnInit() {
@@ -31,8 +36,12 @@ export class ToolbarComponent {
         ];
     }
 
-    logout() {
-        console.log('Logout clicked');
-        // Implement actual logout logic here (e.g., auth service call)
+    async logout() {
+        try {
+            await this.authService.logout();
+            this.router.navigate(['/login']);
+        } catch (error) {
+            console.error('Logout failed', error);
+        }
     }
 }

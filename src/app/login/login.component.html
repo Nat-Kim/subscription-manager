@@ -1,0 +1,269 @@
+<div class="auth-container relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-slate-950 font-sans">
+  <!-- Dynamic Gradient Backdrop -->
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/40 via-slate-950 to-slate-950"></div>
+  
+  <!-- Floating Glass Orbs for depth -->
+  <div class="orb orb-1 absolute w-[30rem] h-[30rem] rounded-full bg-violet-600/20 blur-[100px] pointer-events-none"></div>
+  <div class="orb orb-2 absolute w-[25rem] h-[25rem] rounded-full bg-fuchsia-600/10 blur-[80px] pointer-events-none"></div>
+  <div class="orb orb-3 absolute w-[20rem] h-[20rem] rounded-full bg-cyan-600/10 blur-[90px] pointer-events-none"></div>
+
+  <!-- Central Glass Card -->
+  <div class="relative w-full max-w-md mx-4 z-10">
+    <div class="glass-card w-full p-8 rounded-3xl border border-white/10 bg-slate-900/50 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] transition-all duration-300 hover:border-white/20">
+      
+      <!-- Logo and Subtitle -->
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400">
+          Sub Simple
+        </h1>
+        <p class="text-slate-400 mt-2 text-sm">
+          @if (mode() === 'login') {
+            Welcome back! Please enter your details.
+          } @else if (mode() === 'register') {
+            Create an account to start managing subscriptions.
+          } @else {
+            Reset your password to regain access.
+          }
+        </p>
+      </div>
+
+      <!-- Action Status Messages -->
+      @if (errorMessage()) {
+        <div class="mb-5 p-4 rounded-xl border border-red-500/20 bg-red-500/10 text-red-300 text-sm flex items-start gap-3 animate-fade-in">
+          <i class="pi pi-exclamation-triangle mt-0.5 text-red-400"></i>
+          <div>{{ errorMessage() }}</div>
+        </div>
+      }
+      @if (successMessage()) {
+        <div class="mb-5 p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-300 text-sm flex items-start gap-3 animate-fade-in">
+          <i class="pi pi-check-circle mt-0.5 text-emerald-400"></i>
+          <div>{{ successMessage() }}</div>
+        </div>
+      }
+
+      <!-- forms section -->
+      <div class="form-wrapper">
+
+        <!-- 1. LOGIN FORM -->
+        @if (mode() === 'login') {
+          <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="space-y-5">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Email Address</label>
+              <div class="relative">
+                <i class="pi pi-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                <input 
+                  type="email" 
+                  formControlName="email"
+                  class="w-full pl-11 pr-4 py-3 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                  placeholder="name@example.com"
+                />
+              </div>
+              @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+                <span class="text-xs text-red-400 animate-slide-up block mt-1">
+                  @if (loginForm.get('email')?.errors?.['required']) { Email is required. }
+                  @if (loginForm.get('email')?.errors?.['email']) { Please enter a valid email address. }
+                </span>
+              }
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Password</label>
+                <a (click)="setMode('forgot')" class="text-xs font-semibold text-violet-400 hover:text-violet-300 hover:underline cursor-pointer transition-colors">Forgot password?</a>
+              </div>
+              <div class="relative">
+                <i class="pi pi-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                <input 
+                  type="password" 
+                  formControlName="password"
+                  class="w-full pl-11 pr-4 py-3 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                  placeholder="••••••••"
+                />
+              </div>
+              @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+                <span class="text-xs text-red-400 animate-slide-up block mt-1">
+                  @if (loginForm.get('password')?.errors?.['required']) { Password is required. }
+                  @if (loginForm.get('password')?.errors?.['minlength']) { Password must be at least 6 characters. }
+                </span>
+              }
+            </div>
+
+            <button 
+              type="submit" 
+              [disabled]="isLoading()"
+              class="w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 active:scale-[0.98] text-white font-semibold rounded-xl transition-all shadow-[0_4px_20px_0_rgba(109,40,217,0.3)] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 cursor-pointer mt-4"
+            >
+              @if (isLoading()) {
+                <div class="spinner w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                Signing in...
+              } @else {
+                <span>Sign In</span>
+                <i class="pi pi-arrow-right text-xs"></i>
+              }
+            </button>
+          </form>
+        }
+
+        <!-- 2. REGISTER FORM -->
+        @if (mode() === 'register') {
+          <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="space-y-5">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Email Address</label>
+              <div class="relative">
+                <i class="pi pi-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                <input 
+                  type="email" 
+                  formControlName="email"
+                  class="w-full pl-11 pr-4 py-3 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                  placeholder="name@example.com"
+                />
+              </div>
+              @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+                <span class="text-xs text-red-400 animate-slide-up block mt-1">
+                  @if (registerForm.get('email')?.errors?.['required']) { Email is required. }
+                  @if (registerForm.get('email')?.errors?.['email']) { Please enter a valid email address. }
+                </span>
+              }
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Password</label>
+              <div class="relative">
+                <i class="pi pi-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                <input 
+                  type="password" 
+                  formControlName="password"
+                  class="w-full pl-11 pr-4 py-3 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                  placeholder="••••••••"
+                />
+              </div>
+              @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+                <span class="text-xs text-red-400 animate-slide-up block mt-1">
+                  @if (registerForm.get('password')?.errors?.['required']) { Password is required. }
+                  @if (registerForm.get('password')?.errors?.['minlength']) { Password must be at least 6 characters. }
+                </span>
+              }
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Confirm Password</label>
+              <div class="relative">
+                <i class="pi pi-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                <input 
+                  type="password" 
+                  formControlName="confirmPassword"
+                  class="w-full pl-11 pr-4 py-3 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                  placeholder="••••••••"
+                />
+              </div>
+              @if (registerForm.get('confirmPassword')?.touched && (registerForm.get('confirmPassword')?.invalid || registerForm.errors?.['passwordMismatch'])) {
+                <span class="text-xs text-red-400 animate-slide-up block mt-1">
+                  @if (registerForm.get('confirmPassword')?.errors?.['required']) { Confirmation password is required. }
+                  @if (registerForm.errors?.['passwordMismatch']) { Passwords do not match. }
+                </span>
+              }
+            </div>
+
+            <button 
+              type="submit" 
+              [disabled]="isLoading()"
+              class="w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 active:scale-[0.98] text-white font-semibold rounded-xl transition-all shadow-[0_4px_20px_0_rgba(109,40,217,0.3)] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 cursor-pointer mt-4"
+            >
+              @if (isLoading()) {
+                <div class="spinner w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                Creating account...
+              } @else {
+                <span>Create Account</span>
+                <i class="pi pi-user-plus text-xs"></i>
+              }
+            </button>
+          </form>
+        }
+
+        <!-- 3. FORGOT PASSWORD FORM -->
+        @if (mode() === 'forgot') {
+          <form [formGroup]="resetForm" (ngSubmit)="onResetPassword()" class="space-y-5">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Email Address</label>
+              <div class="relative">
+                <i class="pi pi-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                <input 
+                  type="email" 
+                  formControlName="email"
+                  class="w-full pl-11 pr-4 py-3 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all text-sm"
+                  placeholder="name@example.com"
+                />
+              </div>
+              @if (resetForm.get('email')?.touched && resetForm.get('email')?.invalid) {
+                <span class="text-xs text-red-400 animate-slide-up block mt-1">
+                  @if (resetForm.get('email')?.errors?.['required']) { Email is required. }
+                  @if (resetForm.get('email')?.errors?.['email']) { Please enter a valid email address. }
+                </span>
+              }
+            </div>
+
+            <button 
+              type="submit" 
+              [disabled]="isLoading()"
+              class="w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 active:scale-[0.98] text-white font-semibold rounded-xl transition-all shadow-[0_4px_20px_0_rgba(109,40,217,0.3)] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 cursor-pointer mt-4"
+            >
+              @if (isLoading()) {
+                <div class="spinner w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                Sending email...
+              } @else {
+                <span>Send Reset Link</span>
+                <i class="pi pi-send text-xs"></i>
+              }
+            </button>
+          </form>
+        }
+
+      </div>
+
+      <!-- Third-Party Divider (Skip for password reset screen) -->
+      @if (mode() !== 'forgot') {
+        <div class="relative flex py-5 items-center">
+          <div class="flex-grow border-t border-slate-800"></div>
+          <span class="flex-shrink mx-4 text-slate-500 text-xs font-medium uppercase tracking-wider">or continue with</span>
+          <div class="flex-grow border-t border-slate-800"></div>
+        </div>
+
+        <!-- Google Auth Button -->
+        <button 
+          type="button" 
+          (click)="onGoogleLogin()"
+          [disabled]="isLoading()"
+          class="w-full py-3 bg-slate-950/80 border border-slate-800 hover:border-slate-700 hover:bg-slate-900 active:scale-[0.98] text-slate-200 font-semibold rounded-xl transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50 disabled:pointer-events-none shadow-[0_4px_10px_0_rgba(0,0,0,0.25)]"
+        >
+          <!-- Google Icon -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+            <g transform="matrix(1, 0, 0, 1, 0, 0)">
+              <path d="M21.35,11.1H12v2.7h5.38C16.88,15.54,14.73,17,12,17c-3.08,0-5.69-2.09-6.62-4.9a7.39,7.39,0,0,1,0-4.2C6.31,5.09,8.92,3,12,3a6.83,6.83,0,0,1,4.82,1.91l2-2A9.78,9.78,0,0,0,12,0C7.31,0,3.31,2.69,1.38,6.61a10,10,0,0,0,0,8.78C3.31,19.31,7.31,22,12,22a9.78,9.78,0,0,0,9.8-8.8A9.39,9.39,0,0,0,21.35,11.1Z" fill="#ffc107" />
+              <path d="M1.38,6.61l3.52,2.58A6,6,0,0,1,12,3a6.83,6.83,0,0,1,4.82,1.91l2-2A9.78,9.78,0,0,0,12,0C7.31,0,3.31,2.69,1.38,6.61Z" fill="#ff3d00" />
+              <path d="M12,22a9.78,9.78,0,0,0,9.8-8.8l-3.32-2.58a5.94,5.94,0,0,1-6.48,6.48c-3.08,0-5.69-2.09-6.62-4.9L1.38,15.39C3.31,19.31,7.31,22,12,22Z" fill="#4caf50" />
+              <path d="M21.35,11.1H12v2.7h5.38C17.06,14.65,16.5,15.54,15.38,16.29l3.32,2.58A9.78,9.78,0,0,0,21.8,12,9.39,9.39,0,0,0,21.35,11.1Z" fill="#1976d2" />
+            </g>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+      }
+
+      <!-- Form Switch Link -->
+      <div class="mt-8 text-center text-sm">
+        @if (mode() === 'login') {
+          <span class="text-slate-500">Don't have an account? </span>
+          <a (click)="setMode('register')" class="font-bold text-violet-400 hover:text-violet-300 cursor-pointer hover:underline transition-colors ml-1">Sign Up</a>
+        } @else if (mode() === 'register') {
+          <span class="text-slate-500">Already have an account? </span>
+          <a (click)="setMode('login')" class="font-bold text-violet-400 hover:text-violet-300 cursor-pointer hover:underline transition-colors ml-1">Sign In</a>
+        } @else {
+          <a (click)="setMode('login')" class="font-bold text-violet-400 hover:text-violet-300 cursor-pointer hover:underline transition-colors flex items-center justify-center gap-2">
+            <i class="pi pi-arrow-left text-xs"></i>
+            Back to Sign In
+          </a>
+        }
+      </div>
+
+    </div>
+  </div>
+</div>

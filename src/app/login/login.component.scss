@@ -1,0 +1,111 @@
+// Styles for Premium LoginComponent
+
+.auth-container {
+  perspective: 1000px;
+}
+
+// 3D Glass Orbs float animations
+.orb {
+  transition: all 5s ease-in-out;
+}
+
+.orb-1 {
+  top: 10%;
+  left: 15%;
+  animation: float-1 25s infinite alternate ease-in-out;
+}
+
+.orb-2 {
+  bottom: 15%;
+  right: 10%;
+  animation: float-2 20s infinite alternate ease-in-out;
+}
+
+.orb-3 {
+  bottom: 40%;
+  left: 45%;
+  animation: float-3 30s infinite alternate ease-in-out;
+}
+
+@keyframes float-1 {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(80px, 60px) rotate(180deg) scale(1.1);
+  }
+  100% {
+    transform: translate(-40px, -80px) rotate(360deg) scale(0.9);
+  }
+}
+
+@keyframes float-2 {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-100px, 80px) rotate(-180deg) scale(1.15);
+  }
+  100% {
+    transform: translate(60px, -40px) rotate(-360deg) scale(0.95);
+  }
+}
+
+@keyframes float-3 {
+  0% {
+    transform: translate(0px, 0px) scale(0.9);
+  }
+  50% {
+    transform: translate(50px, -100px) scale(1.1);
+  }
+  100% {
+    transform: translate(-60px, 40px) scale(0.85);
+  }
+}
+
+// Micro-animations for form state and validation
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Custom Glass Card adjustments
+.glass-card {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+// Form Field Glow focus effects
+input:focus {
+  box-shadow: 0 0 20px 2px rgba(139, 92, 246, 0.15);
+}
+
+// Custom loading spinner
+.spinner {
+  border-top-color: transparent !important;
+}

@@ -10,6 +10,7 @@ import Aura from '@primeng/themes/aura';
 
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideFirestore, getFirestore } from '@angular/fire/firestore';
+import { provideAuth, getAuth } from '@angular/fire/auth';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -44,6 +45,9 @@ export const appConfig: ApplicationConfig = {
     ),
 
     // 🔥 Firestore
-    provideFirestore(() => getFirestore())
+    provideFirestore(() => getFirestore()),
+
+    // 🔥 Auth
+    provideAuth(() => getAuth())
   ]
 };
