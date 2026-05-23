@@ -1,12 +1,67 @@
 <p-panel header="Your Subscription" styleClass="summary-panel shadow-md">
 
-  <div class="px-6 py-4">
-    <p-table [value]="subscriptions() " class="rounded-2xl shadow-md overflow-hidden" responsiveLayout="stack"
+  <div class="px-6 py-4 space-y-4">
+    <!-- Top Interactive Filters and Category Spending Total Widget -->
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 p-4 bg-slate-50/50 border border-slate-100 rounded-2xl mb-4">
+      <!-- Interactive Category Filter Chips -->
+      <div class="flex flex-wrap gap-2">
+        @for (cat of categoriesWithAll; track cat) {
+          <button
+            (click)="selectedCategory.set(cat)"
+            [ngClass]="{
+              'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-600/20': selectedCategory() === cat,
+              'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300': selectedCategory() !== cat
+            }"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer"
+          >
+            <i [class]="getCategoryIcon(cat)"></i>
+            <span>{{ cat }}</span>
+            <span 
+              [ngClass]="{
+                'bg-indigo-700 text-white': selectedCategory() === cat,
+                'bg-gray-100 text-gray-500 border border-gray-200/50': selectedCategory() !== cat
+              }"
+              class="text-[10px] px-2 py-0.5 rounded-full font-bold transition-colors"
+            >
+              {{ getSubCount(cat) }}
+            </span>
+          </button>
+        }
+      </div>
+
+      <!-- Sub-filters & Dynamic Spent Value -->
+      <div class="flex flex-wrap items-center gap-4">
+        <!-- Billing Cycle Dropdown Filter -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-gray-500">Billing Cycle:</span>
+          <p-dropdown
+            [options]="billingCyclesWithAll"
+            [ngModel]="selectedBillingCycle()"
+            (ngModelChange)="selectedBillingCycle.set($event)"
+            class="w-36"
+            styleClass="p-inputtext-sm text-xs"
+          ></p-dropdown>
+        </div>
+
+        <!-- Spending Summary Total for Active Selection -->
+        <div class="flex flex-col items-start xl:items-end bg-indigo-50/40 border border-indigo-100/50 rounded-xl px-4 py-2 min-w-[150px] shadow-sm">
+          <span class="text-[10px] uppercase tracking-wider font-bold text-indigo-500">
+            {{ selectedCategory() === 'All' ? 'Total Spent' : selectedCategory() + ' Spent' }}
+          </span>
+          <div class="text-lg font-extrabold text-indigo-950">
+            ${{ categoryTotal() | number:'1.2-2' }}<span class="text-xs font-semibold text-indigo-500">/mo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p-table [value]="filteredSubscriptions() " class="rounded-2xl shadow-md overflow-hidden" responsiveLayout="stack"
       breakpoint="960px" [paginator]="true" [rows]="5" [rowsPerPageOptions]="[5, 10, 20]">
       <!-- Header -->
       <ng-template pTemplate="header">
         <tr class="bg-gray-100 text-gray-700 text-sm">
           <th class="py-3 px-4 text-left">Subscription</th>
+          <th class="py-3 px-4 text-left">Category</th>
           <th class="py-3 px-4 text-right">Cost</th>
           <th class="py-3 px-4 text-center">Billing Cycle</th>
           <th class="py-3 px-4 text-right">Next Payment</th>
@@ -20,6 +75,14 @@
           <!-- Name -->
           <td class="py-3 px-4 font-medium text-gray-800">
             {{ sub.name }}
+          </td>
+
+          <!-- Category -->
+          <td class="py-3 px-4 text-left">
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold border" [ngClass]="getCategoryBadgeClass(sub.category)">
+              <i [class]="getCategoryIcon(sub.category || 'Entertainment')" class="mr-1 text-[10px]"></i>
+              {{ sub.category || 'Entertainment' }}
+            </span>
           </td>
 
           <!-- Cost -->
@@ -59,7 +122,7 @@
       <!-- Empty State -->
       <ng-template pTemplate="emptymessage">
         <tr>
-          <td colspan="5" class="py-6 text-center text-gray-500">
+          <td colspan="6" class="py-6 text-center text-gray-500">
             No subscriptions added yet.
           </td>
         </tr>
@@ -97,6 +160,15 @@
           Billing Cycle
         </label>
         <p-dropdown [options]="billingCycles" [(ngModel)]="selectedSubscription.billingCycle"
+          class="w-full"></p-dropdown>
+      </div>
+
+      <!-- Category -->
+      <div>
+        <label class="block text-sm font-medium mb-1">
+          Category
+        </label>
+        <p-dropdown [options]="categories" [(ngModel)]="selectedSubscription.category"
           class="w-full"></p-dropdown>
       </div>
 

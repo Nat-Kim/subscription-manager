@@ -43,6 +43,7 @@ export class SubscriptionFirestoreService {
       cost: sub.cost,
       billingCycle: sub.billingCycle,
       startDate: sub.startDate,
+      category: sub.category || 'Entertainment',
       createdAt: new Date()
     });
 
@@ -55,7 +56,8 @@ export class SubscriptionFirestoreService {
       name: sub.name,
       cost: sub.cost,
       billingCycle: sub.billingCycle,
-      startDate: sub.startDate
+      startDate: sub.startDate,
+      category: sub.category || 'Entertainment'
     });
   }
 

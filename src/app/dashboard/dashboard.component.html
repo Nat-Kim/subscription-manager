@@ -2,17 +2,7 @@
 <div class="flex justify-center">
   <div class="w-full max-w-7xl px-6 py-6 space-y-6">
 
-    <p-carousel [value]="dashboards" [numVisible]="1" [numScroll]="1" [circular]="false" [showIndicators]="true">
-      <ng-template let-dashboard pTemplate="item">
-        <div class="w-full">
-          @if (dashboard === 'subscriptions') {
-          <app-subscription-dashboard></app-subscription-dashboard>
-          } @else {
-          <app-budget-dashboard></app-budget-dashboard>
-          }
-        </div>
-      </ng-template>
-    </p-carousel>
+    <app-subscription-dashboard></app-subscription-dashboard>
 
   </div>
 </div>

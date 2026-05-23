@@ -33,13 +33,21 @@ export class AddSubscriptionComponent {
     name: '',
     cost: 0,
     billingCycle: 'Monthly',
-    startDate: new Date()
+    startDate: new Date(),
+    category: 'Entertainment'
   };
 
   billingCycles: Subscription['billingCycle'][] = [
     'Weekly',
     'Monthly',
     'Yearly'
+  ];
+
+  categories: NonNullable<Subscription['category']>[] = [
+    'Entertainment',
+    'Health & Fitness',
+    'Utilities',
+    'Finance'
   ];
 
   isDuplicate(): boolean {
@@ -74,7 +82,8 @@ export class AddSubscriptionComponent {
       name: '',
       cost: 0,
       billingCycle: 'Monthly',
-      startDate: new Date()
+      startDate: new Date(),
+      category: 'Entertainment'
     };
   }
 }

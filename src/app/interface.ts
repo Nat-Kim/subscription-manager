@@ -1,9 +1,12 @@
+export type SubscriptionCategory = 'Entertainment' | 'Health & Fitness' | 'Utilities' | 'Finance';
+
 export interface Subscription {
   id?: string;
   name: string;
   cost: number;
   billingCycle: 'Weekly' | 'Monthly' | 'Yearly';
   startDate: Date;
+  category?: SubscriptionCategory;
   createdAt?: Date;
 }
 

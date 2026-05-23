@@ -51,6 +51,19 @@
       ></p-dropdown>
     </div>
 
+    <!-- Category -->
+    <div class="mb-4">
+      <label class="block text-sm font-medium mb-1">
+        Category
+      </label>
+      <p-dropdown
+        [options]="categories"
+        [(ngModel)]="subscription.category"
+        placeholder="Select category"
+        class="w-full"
+      ></p-dropdown>
+    </div>
+
     <!-- Start Date -->
     <div class="mb-6">
       <label class="block text-sm font-medium mb-1">
