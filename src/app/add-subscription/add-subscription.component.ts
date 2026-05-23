@@ -42,10 +42,28 @@ export class AddSubscriptionComponent {
     'Yearly'
   ];
 
+  isDuplicate(): boolean {
+    const currentName = this.subscription.name?.trim().toLowerCase();
+    if (!currentName) return false;
+    
+    // Check against active Firestore subscriptions list
+    return this.subscriptionService.subscriptions().some(
+      sub => sub.name.trim().toLowerCase() === currentName
+    );
+  }
+
   addSubscription(): void {
     if (!this.subscription.name || this.subscription.cost <= 0) {
       alert('Please enter a valid name and cost.');
       return;
+    }
+
+    // ⚠️ Warn user about duplicate subscriptions
+    if (this.isDuplicate()) {
+      const confirmAdd = confirm(`You already have a subscription named "${this.subscription.name}". Do you want to add this duplicate subscription?`);
+      if (!confirmAdd) {
+        return;
+      }
     }
 
     // ✅ Firestore generates the ID
