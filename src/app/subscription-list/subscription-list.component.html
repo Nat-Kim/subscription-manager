@@ -13,16 +13,16 @@
               'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300': selectedCategory() !== cat
             }"
             class="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer"
-          >
+            >
             <i [class]="getCategoryIcon(cat)"></i>
             <span>{{ cat }}</span>
-            <span 
+            <span
               [ngClass]="{
                 'bg-indigo-700 text-white': selectedCategory() === cat,
                 'bg-gray-100 text-gray-500 border border-gray-200/50': selectedCategory() !== cat
               }"
               class="text-[10px] px-2 py-0.5 rounded-full font-bold transition-colors"
-            >
+              >
               {{ getSubCount(cat) }}
             </span>
           </button>
@@ -110,10 +110,10 @@
           <td class="py-3 px-4">
             <div class="flex justify-center gap-2">
               <button pButton icon="pi pi-pencil" class="p-button-sm p-button-text p-button-rounded" pTooltip="Edit"
-                (click)="openEditDialog(sub)"></button>
+              (click)="openEditDialog(sub)"></button>
 
               <button pButton icon="pi pi-trash" class="p-button-sm p-button-text p-button-rounded p-button-danger"
-                pTooltip="Delete" (click)="onDelete(sub.id)"></button>
+              pTooltip="Delete" (click)="onDelete(sub.id)"></button>
             </div>
           </td>
         </tr>
@@ -133,11 +133,8 @@
 
 <p-dialog header="Edit Subscription" [(visible)]="showEditDialog" [modal]="true" [closable]="false"
   [style]="{ width: '28rem' }" class="rounded-xl">
-  <ng-container *ngIf="selectedSubscription">
-
-
+  @if (selectedSubscription) {
     <div class="space-y-4">
-
       <!-- Name -->
       <div>
         <label class="block text-sm font-medium mb-1">
@@ -145,7 +142,6 @@
         </label>
         <input pInputText [(ngModel)]="selectedSubscription.name" class="w-full" />
       </div>
-
       <!-- Cost -->
       <div>
         <label class="block text-sm font-medium mb-1">
@@ -153,25 +149,22 @@
         </label>
         <input type="number" pInputText [(ngModel)]="selectedSubscription.cost" class="w-full" />
       </div>
-
       <!-- Billing Cycle -->
       <div>
         <label class="block text-sm font-medium mb-1">
           Billing Cycle
         </label>
         <p-dropdown [options]="billingCycles" [(ngModel)]="selectedSubscription.billingCycle"
-          class="w-full"></p-dropdown>
+        class="w-full"></p-dropdown>
       </div>
-
       <!-- Category -->
       <div>
         <label class="block text-sm font-medium mb-1">
           Category
         </label>
         <p-dropdown [options]="categories" [(ngModel)]="selectedSubscription.category"
-          class="w-full"></p-dropdown>
+        class="w-full"></p-dropdown>
       </div>
-
       <!-- Start Date -->
       <div>
         <label class="block text-sm font-medium mb-1">
@@ -179,9 +172,8 @@
         </label>
         <p-calendar [(ngModel)]="selectedSubscription.startDate" [showIcon]="true" appendTo="body" styleClass="w-full" class="w-full"></p-calendar>
       </div>
-
     </div>
-  </ng-container>
+  }
 
   <!-- Footer -->
   <ng-template pTemplate="footer">

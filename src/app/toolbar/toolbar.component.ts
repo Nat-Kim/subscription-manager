@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
@@ -9,7 +9,7 @@ import { AuthService } from '../auth.service';
 @Component({
     selector: 'app-toolbar',
     standalone: true,
-    imports: [CommonModule, MenuModule, ButtonModule],
+    imports: [MenuModule, ButtonModule],
     templateUrl: './toolbar.component.html',
     styleUrl: './toolbar.component.scss'
 })

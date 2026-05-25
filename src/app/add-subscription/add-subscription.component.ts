@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 
 import { ButtonModule } from 'primeng/button';
@@ -15,13 +15,12 @@ import { SubscriptionFirestoreService } from '../subscription-firestore.service'
   selector: 'app-add-subscription',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     ButtonModule,
     InputTextModule,
     DropdownModule,
     CalendarModule
-  ],
+],
   templateUrl: './add-subscription.component.html'
 })
 export class AddSubscriptionComponent {
