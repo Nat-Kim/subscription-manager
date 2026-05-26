@@ -19,7 +19,6 @@
     "@angular/platform-browser-dynamic": "^20.3.21",
     "@angular/platform-server": "^20.3.21",
     "@angular/router": "^20.3.21",
-    "@angular/ssr": "^20.3.26",
     "@primeng/themes": "^19.1.4",
     "@primeuix/themes": "^2.0.3",
     "@supabase/supabase-js": "^2.106.2",
