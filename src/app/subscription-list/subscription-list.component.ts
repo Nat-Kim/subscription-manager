@@ -7,8 +7,8 @@ import { TooltipModule } from 'primeng/tooltip';
 import { PanelModule } from 'primeng/panel';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
-import { DropdownModule } from 'primeng/dropdown';
-import { CalendarModule } from 'primeng/calendar';
+import { SelectModule } from 'primeng/select';
+import { DatePickerModule } from 'primeng/datepicker';
 import { Subscription } from '../interface';
 import { Observable } from 'rxjs';
 //import { SubscriptionService } from '../service';
@@ -25,8 +25,8 @@ import { SubscriptionFirestoreService } from '../subscription-firestore.service'
     PanelModule,
     DialogModule,
     InputTextModule,
-    DropdownModule,
-    CalendarModule,
+    SelectModule,
+    DatePickerModule,
     FormsModule
   ],
   templateUrl: './subscription-list.component.html'
@@ -40,7 +40,7 @@ export class SubscriptionListComponent {
 
 
   //subscriptions$!: Observable<Subscription[]>;
-    // ✅ SIGNAL (not observable)
+  // ✅ SIGNAL (not observable)
   subscriptions = this.subscriptionService.subscriptions;
 
   // Filter signals
@@ -145,15 +145,15 @@ export class SubscriptionListComponent {
     }
   }
 
-// constructor(private subService: SubscriptionFirestoreService) {
-//   effect(() => {
-//     this.subscriptions = this.subService.getSubscriptions()();
-//   });
-// }
+  // constructor(private subService: SubscriptionFirestoreService) {
+  //   effect(() => {
+  //     this.subscriptions = this.subService.getSubscriptions()();
+  //   });
+  // }
 
-//  ngOnInit() {
-//   this.subscriptions$ = this.subscriptionService.getSubscriptions();
-// }
+  //  ngOnInit() {
+  //   this.subscriptions$ = this.subscriptionService.getSubscriptions();
+  // }
 
   parseDate(d: any): Date {
     if (!d) return new Date();

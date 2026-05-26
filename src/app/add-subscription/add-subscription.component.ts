@@ -4,8 +4,8 @@ import { FormsModule } from '@angular/forms';
 
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { DropdownModule } from 'primeng/dropdown';
-import { CalendarModule } from 'primeng/calendar';
+import { SelectModule } from 'primeng/select';
+import { DatePickerModule } from 'primeng/datepicker';
 
 import { Subscription } from '../interface';
 //import { SubscriptionService } from '../service';
@@ -18,9 +18,9 @@ import { SubscriptionFirestoreService } from '../subscription-firestore.service'
     FormsModule,
     ButtonModule,
     InputTextModule,
-    DropdownModule,
-    CalendarModule
-],
+    SelectModule,
+    DatePickerModule
+  ],
   templateUrl: './add-subscription.component.html'
 })
 export class AddSubscriptionComponent {
@@ -52,7 +52,7 @@ export class AddSubscriptionComponent {
   isDuplicate(): boolean {
     const currentName = this.subscription.name?.trim().toLowerCase();
     if (!currentName) return false;
-    
+
     // Check against active Firestore subscriptions list
     return this.subscriptionService.subscriptions().some(
       sub => sub.name.trim().toLowerCase() === currentName
