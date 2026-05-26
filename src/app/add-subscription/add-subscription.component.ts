@@ -9,7 +9,8 @@ import { DatePickerModule } from 'primeng/datepicker';
 
 import { Subscription } from '../interface';
 //import { SubscriptionService } from '../service';
-import { SubscriptionFirestoreService } from '../subscription-firestore.service';
+
+import { SubscriptionSupabaseService } from '../subscriptions-supabase.service';
 
 @Component({
   selector: 'app-add-subscription',
@@ -25,7 +26,7 @@ import { SubscriptionFirestoreService } from '../subscription-firestore.service'
 })
 export class AddSubscriptionComponent {
 
-  private subscriptionService = inject(SubscriptionFirestoreService);
+  private subscriptionService = inject(SubscriptionSupabaseService);
 
   // 🔥 Firestore-friendly form model (NO id)
   subscription: Omit<Subscription, 'id'> = {

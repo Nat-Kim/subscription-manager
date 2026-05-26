@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { PanelModule } from 'primeng/panel';
 import { CardModule } from 'primeng/card';
 import { Subscription } from '../interface';
-import { SubscriptionFirestoreService } from '../subscription-firestore.service';
+
+import { SubscriptionSupabaseService } from '../subscriptions-supabase.service';
 
 @Component({
   selector: 'app-spending-summary',
@@ -14,11 +15,11 @@ import { SubscriptionFirestoreService } from '../subscription-firestore.service'
 })
 export class SpendingSummaryComponent {
 
-  private subscriptionService = inject(SubscriptionFirestoreService);
+  private subscriptionService = inject(SubscriptionSupabaseService);
 
   //subscriptions: Subscription[] = [];
 
-    // ✅ SIGNAL from service (NO manual subscribe)
+  // ✅ SIGNAL from service (NO manual subscribe)
   subscriptions = this.subscriptionService.subscriptions;
 
   // ngOnInit() {
