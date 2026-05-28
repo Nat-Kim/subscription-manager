@@ -1,22 +1,18 @@
 import { Injectable, signal } from '@angular/core';
 import {
-  createClient,
-  SupabaseClient,
   User,
   Session
 } from '@supabase/supabase-js';
 
 import { environment } from '../environments/environment';
+import { supabase } from './supabase.client';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  supabase: SupabaseClient = createClient(
-    environment.supabaseUrl,
-    environment.supabaseKey
-  );
+  supabase = supabase
 
   // Reactive user signal
   user = signal<User | null>(null);

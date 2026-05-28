@@ -1,10 +1,7 @@
 import { Injectable, signal } from '@angular/core';
-import {
-    createClient,
-    SupabaseClient
-} from '@supabase/supabase-js';
 
 import { environment } from '../environments/environment';
+import { supabase } from './supabase.client';
 
 import { Subscription } from './interface';
 
@@ -12,11 +9,7 @@ import { Subscription } from './interface';
     providedIn: 'root'
 })
 export class SubscriptionSupabaseService {
-
-    supabase: SupabaseClient = createClient(
-        environment.supabaseUrl,
-        environment.supabaseKey
-    );
+    supabase = supabase
 
     // Reactive subscriptions signal
     subscriptions = signal<Subscription[]>([]);
