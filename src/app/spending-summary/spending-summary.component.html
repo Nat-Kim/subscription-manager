@@ -1,35 +1,60 @@
 <p-panel header="Subscription Spending Summary" styleClass="summary-panel shadow-md">
-
-
-        <div class="summary-grid">
-          
-          <p-card>
-            <ng-template pTemplate="header">
-              <span class="card-title">Weekly</span>
-            </ng-template>
-            <div class="amount weekly">
-              ${{ weeklyTotal() | number: '1.2-2' }}
-            </div>
-          </p-card>
-      
-          <p-card>
-            <ng-template pTemplate="header">
-              <span class="card-title">Monthly</span>
-            </ng-template>
-            <div class="amount monthly">
-              ${{ monthlyTotal() | number: '1.2-2' }}
-            </div>
-          </p-card>
-      
-          <p-card>
-            <ng-template pTemplate="header">
-              <span class="card-title">Yearly</span>
-            </ng-template>
-            <div class="amount yearly">
-              ${{ yearlyTotal() | number: '1.2-2' }}
-            </div>
-          </p-card>
-      
+  <div class="summary-grid mt-2">
+    
+    <!-- Due Soon Card (replaces Weekly) -->
+    <p-card styleClass="h-full border border-indigo-100 hover:border-indigo-200 transition-all duration-300 shadow-sm hover:shadow-md bg-indigo-50/10">
+      <ng-template pTemplate="header">
+        <div class="flex items-center justify-between px-5 pt-4 pb-1">
+          <span class="card-title text-indigo-950 font-bold tracking-tight">Due Soon</span>
+          <i class="pi pi-bell text-indigo-500 animate-pulse text-lg"></i>
         </div>
+      </ng-template>
+      <div class="amount due-soon flex flex-col items-center justify-center -mt-2">
+        <span class="text-4xl font-black text-indigo-600 leading-none">
+          {{ dueSoonCount() }}
+        </span>
+        <span class="text-[10px] uppercase tracking-wider font-extrabold text-indigo-400 mt-2">
+          Almost Due (7 days)
+        </span>
+      </div>
+    </p-card>
+
+    <!-- Monthly Spending Card -->
+    <p-card styleClass="h-full border border-orange-100 hover:border-orange-200 transition-all duration-300 shadow-sm hover:shadow-md bg-orange-50/10">
+      <ng-template pTemplate="header">
+        <div class="flex items-center justify-between px-5 pt-4 pb-1">
+          <span class="card-title text-orange-950 font-bold tracking-tight">Monthly</span>
+          <i class="pi pi-calendar-minus text-orange-500 text-lg"></i>
+        </div>
+      </ng-template>
+      <div class="amount monthly flex flex-col items-center justify-center -mt-2">
+        <span class="text-4xl font-black text-orange-600 leading-none">
+          ${{ monthlyTotal() | number: '1.2-2' }}
+        </span>
+        <span class="text-[10px] uppercase tracking-wider font-extrabold text-orange-400 mt-2">
+          Estimated Cost
+        </span>
+      </div>
+    </p-card>
+
+    <!-- Yearly Spending Card -->
+    <p-card styleClass="h-full border border-emerald-100 hover:border-emerald-200 transition-all duration-300 shadow-sm hover:shadow-md bg-emerald-50/10">
+      <ng-template pTemplate="header">
+        <div class="flex items-center justify-between px-5 pt-4 pb-1">
+          <span class="card-title text-emerald-950 font-bold tracking-tight">Yearly</span>
+          <i class="pi pi-calendar-plus text-emerald-500 text-lg"></i>
+        </div>
+      </ng-template>
+      <div class="amount yearly flex flex-col items-center justify-center -mt-2">
+        <span class="text-4xl font-black text-emerald-600 leading-none">
+          ${{ yearlyTotal() | number: '1.2-2' }}
+        </span>
+        <span class="text-[10px] uppercase tracking-wider font-extrabold text-emerald-400 mt-2">
+          Estimated Cost
+        </span>
+      </div>
+    </p-card>
+
+  </div>
 </p-panel>
 

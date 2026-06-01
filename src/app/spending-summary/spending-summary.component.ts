@@ -28,13 +28,47 @@ export class SpendingSummaryComponent {
   //   });
   // }
 
-  private toWeekly(sub: Subscription): number {
-    switch (sub.billingCycle) {
-      case 'Weekly': return sub.cost;
-      case 'Monthly': return sub.cost / 4.33;
-      case 'Yearly': return sub.cost / 52;
-      default: return 0;
+  private parseDate(d: any): Date {
+    if (!d) {
+      return new Date();
     }
+    if (d instanceof Date) {
+      return d;
+    }
+    const parsed = new Date(d);
+    return isNaN(parsed.getTime()) ? new Date() : parsed;
+  }
+
+  private getNextPayment(sub: Subscription): Date | null {
+    if (!sub.startDate) {
+      return null;
+    }
+    const start = this.parseDate(sub.startDate);
+    const now = new Date();
+
+    // Normalize now to start of today for fair day-based comparison
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    // Normalize start to start of day
+    const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+
+    if (startDay >= today) {
+      return startDay;
+    }
+
+    let nextPayment = new Date(startDay);
+    while (nextPayment < today) {
+      if (sub.billingCycle === 'Weekly') {
+        nextPayment.setDate(nextPayment.getDate() + 7);
+      } else if (sub.billingCycle === 'Monthly') {
+        nextPayment.setMonth(nextPayment.getMonth() + 1);
+      } else if (sub.billingCycle === 'Yearly') {
+        nextPayment.setFullYear(nextPayment.getFullYear() + 1);
+      } else {
+        break;
+      }
+    }
+    return nextPayment;
   }
 
   private toMonthly(sub: Subscription): number {
@@ -54,10 +88,40 @@ export class SpendingSummaryComponent {
       default: return 0;
     }
   }
-  // ---------- Derived totals (computed signals) ----------
-  weeklyTotal = computed(() =>
-    this.subscriptions().reduce((sum, s) => sum + this.toWeekly(s), 0)
-  );
+
+  // ---------- Derived totals and counts (computed signals) ----------
+  dueSoonCount = computed(() => {
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const sevenDaysFromNow = new Date(todayStart);
+    sevenDaysFromNow.setDate(sevenDaysFromNow.getDate() + 7);
+
+    const dueSoon = this.subscriptions().filter(sub => {
+      const nextPayment = this.getNextPayment(sub);
+
+      if (!nextPayment) {
+        return false;
+      }
+
+      const result =
+        nextPayment >= todayStart &&
+        nextPayment <= sevenDaysFromNow;
+
+      console.log(
+        sub.name,
+        "next payment:",
+        nextPayment.toDateString(),
+        "dueSoon:",
+        result
+      );
+
+      return result;
+    });
+
+    console.table(dueSoon);
+
+    return dueSoon.length;
+  });
 
   monthlyTotal = computed(() =>
     this.subscriptions().reduce((sum, s) => sum + this.toMonthly(s), 0)

@@ -1,20 +1,24 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 
-import { environment } from '../environments/environment';
 import { supabase } from './supabase.client';
 
 import { Subscription } from './interface';
+import { AuthService } from './auth.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class SubscriptionSupabaseService {
-    supabase = supabase
+
+    supabase = supabase;
+
+    private authService = inject(AuthService);
 
     // Reactive subscriptions signal
     subscriptions = signal<Subscription[]>([]);
 
     constructor() {
+
         this.getSubscriptions();
 
         // Realtime listener
@@ -34,12 +38,20 @@ export class SubscriptionSupabaseService {
             .subscribe();
     }
 
-    // Fetch subscriptions
+    // Fetch ONLY current user's subscriptions
     async getSubscriptions() {
+        console.log('Current user:', this.authService.currentUser);
+        const user = this.authService.currentUser;
+
+        if (!user) {
+            this.subscriptions.set([]);
+            return;
+        }
 
         const { data, error } = await this.supabase
             .from('subscriptions')
             .select('*')
+            .eq('user_id', user.id)
             .order('createdAt', { ascending: false });
 
         if (error) {
@@ -53,14 +65,29 @@ export class SubscriptionSupabaseService {
     // Add subscription
     async addSubscription(sub: Subscription) {
 
+        const user = this.authService.currentUser;
+
+        if (!user) {
+            console.error('No authenticated user');
+            return;
+        }
+
         const { error } = await this.supabase
             .from('subscriptions')
             .insert({
+
+                user_id: user.id,
+
                 name: sub.name,
+
                 cost: sub.cost,
+
                 billingCycle: sub.billingCycle,
+
                 startDate: sub.startDate,
+
                 category: sub.category || 'Entertainment',
+
                 createdAt: new Date()
             });
 
@@ -69,32 +96,51 @@ export class SubscriptionSupabaseService {
         }
     }
 
-    // Update subscription
+    // Update ONLY user's subscription
     async updateSubscription(sub: Subscription) {
+
+        const user = this.authService.currentUser;
+
+        if (!user) {
+            return;
+        }
 
         const { error } = await this.supabase
             .from('subscriptions')
             .update({
+
                 name: sub.name,
+
                 cost: sub.cost,
+
                 billingCycle: sub.billingCycle,
+
                 startDate: sub.startDate,
+
                 category: sub.category || 'Entertainment'
             })
-            .eq('id', sub.id);
+            .eq('id', sub.id)
+            .eq('user_id', user.id);
 
         if (error) {
             throw error;
         }
     }
 
-    // Delete subscription
+    // Delete ONLY user's subscription
     async deleteSubscription(id: string) {
+
+        const user = this.authService.currentUser;
+
+        if (!user) {
+            return;
+        }
 
         const { error } = await this.supabase
             .from('subscriptions')
             .delete()
-            .eq('id', id);
+            .eq('id', id)
+            .eq('user_id', user.id);
 
         if (error) {
             throw error;
