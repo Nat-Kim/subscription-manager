@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Output, EventEmitter } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 
@@ -27,6 +27,8 @@ import { SubscriptionSupabaseService } from '../subscriptions-supabase.service';
 export class AddSubscriptionComponent {
 
   private subscriptionService = inject(SubscriptionSupabaseService);
+
+  @Output() close = new EventEmitter<void>();
 
   // 🔥 Firestore-friendly form model (NO id)
   subscription: Omit<Subscription, 'id'> = {
@@ -60,7 +62,7 @@ export class AddSubscriptionComponent {
     );
   }
 
-  addSubscription(): void {
+  async addSubscription(): Promise<void> {
     if (!this.subscription.name || this.subscription.cost <= 0) {
       alert('Please enter a valid name and cost.');
       return;
@@ -75,9 +77,21 @@ export class AddSubscriptionComponent {
     }
 
     // ✅ Firestore generates the ID
-    this.subscriptionService.addSubscription(this.subscription);
+    await this.subscriptionService.addSubscription(this.subscription);
 
     // Reset form
+    this.resetForm();
+
+    // Emit close
+    this.close.emit();
+  }
+
+  cancel(): void {
+    this.resetForm();
+    this.close.emit();
+  }
+
+  private resetForm(): void {
     this.subscription = {
       name: '',
       cost: 0,
@@ -87,3 +101,4 @@ export class AddSubscriptionComponent {
     };
   }
 }
+

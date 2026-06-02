@@ -1,4 +1,9 @@
-<p-panel header="Your Subscription" styleClass="summary-panel shadow-md">
+<p-panel header="Your Subscriptions" styleClass="summary-panel shadow-md">
+  <ng-template pTemplate="icons">
+    <button pButton icon="pi pi-plus" label="Add Subscription" 
+      class="mr-3 bg-indigo-600 hover:bg-indigo-700 text-white border-none text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition-all duration-300 transform hover:scale-[1.02] cursor-pointer" 
+      (click)="showAddDialog = true"></button>
+  </ng-template>
 
   <div class="px-6 py-4 space-y-4">
     <!-- Top Interactive Filters and Category Spending Total Widget -->
@@ -176,4 +181,9 @@
     </div>
   </ng-template>
 
+</p-dialog>
+
+<p-dialog header="Add New Subscription" [(visible)]="showAddDialog" [modal]="true" [closable]="true"
+  [style]="{ width: '28rem' }" class="rounded-xl">
+  <app-add-subscription (close)="showAddDialog = false"></app-add-subscription>
 </p-dialog>

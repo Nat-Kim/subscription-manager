@@ -1,0 +1,124 @@
+<p-panel header="Spending Insights & Analytics" styleClass="insights-panel shadow-md border border-slate-100 rounded-2xl bg-white">
+  
+  <div class="space-y-6 pt-2">
+    <!-- Empty State -->
+    @if (subscriptions().length === 0) {
+      <div class="flex flex-col items-center justify-center py-12 px-4 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center border border-slate-100 text-slate-400">
+          <i class="pi pi-chart-bar text-2xl"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-slate-800">No Analytics Yet</h3>
+          <p class="text-xs text-slate-500 max-w-[200px] mt-1">Add subscriptions to view interactive cost breakdowns and smart insights.</p>
+        </div>
+      </div>
+    } @else {
+      <!-- Category Spend Breakdown -->
+      <div class="space-y-4">
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Category Breakdown</h3>
+        
+        <div class="space-y-3.5">
+          @for (cat of categoryBreakdown(); track cat.name) {
+            @if (cat.count > 0) {
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border flex items-center gap-1" [ngClass]="cat.badgeClass">
+                      <i [class]="cat.icon" class="text-[9px]"></i>
+                      {{ cat.name }}
+                    </span>
+                    <span class="text-slate-400 text-[10px] font-medium">({{ cat.count }} active)</span>
+                  </div>
+                  <span class="font-bold text-slate-800">${{ cat.total | number:'1.2-2' }}/mo</span>
+                </div>
+                
+                <!-- Animated Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden relative shadow-inner">
+                  <div [class]="cat.barColorClass" 
+                       class="h-full rounded-full transition-all duration-1000 ease-out animate-progress-fill"
+                       [style.width.%]="cat.percentage"
+                       [pTooltip]="(cat.percentage | number:'1.0-1') + '% of total monthly budget'">
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+
+      <!-- Financial Metrics Grid -->
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <!-- Most Expensive -->
+        @if (mostExpensive()) {
+          <div class="bg-indigo-50/30 border border-indigo-100/40 rounded-2xl p-4 flex flex-col justify-between space-y-2 hover:shadow-sm transition-all duration-300">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] uppercase font-bold tracking-wider text-indigo-500">Peak Cost</span>
+              <i class="pi pi-star-fill text-indigo-500 text-xs"></i>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-indigo-950 truncate" [pTooltip]="mostExpensive()?.name">
+                {{ mostExpensive()?.name }}
+              </div>
+              <div class="text-xs font-semibold text-slate-500 mt-0.5">
+                ${{ mostExpensive()?.cost | number:'1.2-2' }}<span class="text-[10px]">/{{ mostExpensive()?.billingCycle === 'Monthly' ? 'mo' : mostExpensive()?.billingCycle === 'Yearly' ? 'yr' : 'wk' }}</span>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Average Cost -->
+        <div class="bg-violet-50/30 border border-violet-100/40 rounded-2xl p-4 flex flex-col justify-between space-y-2 hover:shadow-sm transition-all duration-300">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase font-bold tracking-wider text-violet-500">Average sub</span>
+            <i class="pi pi-calculator text-violet-500 text-xs"></i>
+          </div>
+          <div>
+            <div class="text-sm font-extrabold text-violet-950">
+              ${{ averageCost() | number:'1.2-2' }}
+            </div>
+            <div class="text-[10px] font-semibold text-slate-500 mt-0.5 uppercase tracking-wide">
+              Per Subscription/mo
+            </div>
+          </div>
+        </div>
+
+        <!-- Projected Yearly Spend (Full Width Grid Span) -->
+        <div class="col-span-2 bg-emerald-50/30 border border-emerald-100/40 rounded-2xl p-4 flex items-center justify-between hover:shadow-sm transition-all duration-300">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100/50 flex items-center justify-center text-emerald-600">
+              <i class="pi pi-wallet text-sm"></i>
+            </div>
+            <div>
+              <span class="text-[9px] uppercase font-extrabold tracking-wider text-emerald-600">Annual Projected Cost</span>
+              <div class="text-base font-black text-emerald-950 -mt-0.5">
+                ${{ yearlyProjected() | number:'1.2-2' }}
+              </div>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold text-emerald-600 bg-emerald-100/40 border border-emerald-200/50 px-2 py-0.5 rounded-full">
+            Active
+          </span>
+        </div>
+      </div>
+
+      <!-- Actionable Insights & Smart Suggestions -->
+      <div class="space-y-3 pt-2">
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Smart Recommendations</h3>
+        
+        <div class="space-y-2">
+          @for (tip of smartTips(); track tip.message) {
+            <div class="flex gap-3 items-start p-3 border rounded-xl transition duration-300 animate-slide-in" [ngClass]="getTipBorderClass(tip.type)">
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" [ngClass]="getTipIconClass(tip.type)">
+                <i [class]="tip.icon" class="text-xs font-bold"></i>
+              </div>
+              <p class="text-xs font-medium text-slate-700 leading-normal pt-0.5">
+                {{ tip.message }}
+              </p>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+</p-panel>

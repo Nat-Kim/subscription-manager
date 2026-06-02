@@ -13,6 +13,7 @@ import { DatePickerModule } from 'primeng/datepicker';
 
 import { Subscription } from '../interface';
 import { SubscriptionSupabaseService } from '../subscriptions-supabase.service';
+import { AddSubscriptionComponent } from '../add-subscription/add-subscription.component';
 
 @Component({
   selector: 'app-subscription-list',
@@ -28,7 +29,8 @@ import { SubscriptionSupabaseService } from '../subscriptions-supabase.service';
     InputTextModule,
     SelectModule,
     DatePickerModule,
-    FormsModule
+    FormsModule,
+    AddSubscriptionComponent
   ],
 
   templateUrl: './subscription-list.component.html'
@@ -44,9 +46,11 @@ export class SubscriptionListComponent {
   selectedCategory = signal<string>('All');
   selectedBillingCycle = signal<string>('All');
 
-  // Dialog
+  // Dialogs
   showEditDialog = false;
+  showAddDialog = false;
   selectedSubscription!: Subscription;
+
 
   billingCycles: Subscription['billingCycle'][] = [
     'Weekly',
@@ -216,15 +220,16 @@ export class SubscriptionListComponent {
     }
 
     const start = this.parseDate(sub.startDate);
-    const now = new Date();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-    if (start > now) {
+    if (start > today) {
       return start;
     }
 
     let nextPayment = new Date(start);
 
-    while (nextPayment <= now) {
+    while (nextPayment <= today) {
 
       if (sub.billingCycle === 'Weekly') {
 

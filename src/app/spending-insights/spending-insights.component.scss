@@ -1,0 +1,52 @@
+@keyframes progress-fill {
+  from {
+    width: 0%;
+  }
+}
+
+.animate-progress-fill {
+  animation: progress-fill 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  
+  &:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+}
+
+:host ::ng-deep {
+  .insights-panel {
+    .p-panel-header {
+      background: linear-gradient(135deg, #fafbfd 0%, #f4f6fa 100%) !important;
+      border-bottom: 1px solid #f1f5f9 !important;
+      padding: 1.25rem 1.5rem !important;
+      
+      .p-panel-title {
+        font-size: 0.95rem !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        letter-spacing: -0.01em !important;
+      }
+    }
+    
+    .p-panel-content {
+      padding: 1.5rem !important;
+    }
+  }
+}
